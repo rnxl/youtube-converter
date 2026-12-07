@@ -5,6 +5,6 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-COPY server.py index.html app.js style.css ./
+COPY server.py index.html app.js style.css robots.txt sitemap.xml ./
 ENV PYTHONUNBUFFERED=1
 CMD ["python", "server.py", "--no-browser"]

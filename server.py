@@ -227,8 +227,10 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/':
             html = (ROOT / 'index.html').read_text(encoding='utf-8').replace('__TOKEN__', TOKEN)
             return self.send_data(200, html.encode(), 'text/html; charset=utf-8')
-        if path in ('/app.js', '/style.css'):
-            content_type = 'text/javascript; charset=utf-8' if path.endswith('.js') else 'text/css; charset=utf-8'
+        static_types = {'/app.js': 'text/javascript; charset=utf-8', '/style.css': 'text/css; charset=utf-8',
+                        '/robots.txt': 'text/plain; charset=utf-8', '/sitemap.xml': 'application/xml; charset=utf-8'}
+        if path in static_types:
+            content_type = static_types[path]
             return self.send_data(200, (ROOT / path[1:]).read_bytes(), content_type)
         match = re.fullmatch(r'/api/jobs/([a-f0-9]{32})(/file)?', path)
         if match:
