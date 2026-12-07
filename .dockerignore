@@ -1,0 +1,5 @@
+.deps
+.git
+.jury
+__pycache__
+*.pyc

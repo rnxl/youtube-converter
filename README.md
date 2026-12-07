@@ -1,49 +1,25 @@
 # YouTube to MP3 & MP4 Converter
 
-Convert a YouTube video or Short to MP3 audio or MP4 video with a Windows app that runs on your computer. Paste a link, choose a format, and download the file.
+A web interface for converting YouTube videos and Shorts to MP3 audio or MP4 video using a self-hosted yt-dlp and FFmpeg backend.
 
-The app connects directly to YouTube using yt-dlp and converts files locally with FFmpeg. It does not use a third-party conversion service.
+## Use the website
 
-## Features
+Paste a YouTube video or Shorts link, choose MP3 or MP4, and select **Download**. The server fetches and converts the video; visitors do not need to install anything. Videos are limited to 15 minutes and 100 MB per downloaded stream and completed file. Some videos may be unavailable, restricted, or blocked by YouTube.
 
-- Convert YouTube videos and Shorts to MP3 audio or MP4 video
-- Run the converter on your own Windows computer
-- Download the finished file through your browser
+## Deploy on Render
 
-## Requirements
+The included `render.yaml` configures one Docker web service on the free instance type, using the `pre-release` branch. Connect the repository to Render, create a web service using the Docker runtime, and select the free instance. Render sets `PORT` and `RENDER_EXTERNAL_HOSTNAME` automatically. To use a custom domain, add its bare hostname to the comma-separated `ALLOWED_HOSTS` environment variable in Render and configure that domain there.
 
-- Windows and Python 3.10 or newer, with Python available on PATH
-- An internet connection to install dependencies and retrieve videos
+The Docker image includes Python, FFmpeg, Node 22, and yt-dlp's default dependencies. The service binds to `0.0.0.0:$PORT`; `/health` is the health check. Each instance keeps jobs and temporary files on its ephemeral disk and removes finished results after 20 minutes. Restarts, redeploys, and free-tier sleep discard unfinished jobs and download links. One instance is required because jobs are held in memory.
 
-## Installation
+The free service sleeps after 15 minutes idle and can take about a minute to wake. Included usage is shared across the Render workspace. If a payment method is attached, usage beyond the included bandwidth or build allowance can incur charges. Consult [Render's current free-tier limits](https://render.com/docs/free) and [outbound bandwidth pricing](https://render.com/docs/outbound-bandwidth).
 
-1. Download this repository to your computer.
-2. Double-click `Setup.bat` to install yt-dlp and FFmpeg locally.
-3. Double-click `Start.bat` to open the converter in your browser. Keep its terminal window open while using it.
+Public operation is constrained to two concurrent jobs, 20 new jobs per 10 minutes per process, a five-minute conversion timeout, and 100 MB per downloaded stream. These limits are in memory and reset when Render restarts the service; they are not a billing cap or a substitute for durable rate limiting. YouTube may block requests from hosting-provider IP addresses; successful local conversion does not establish that Render can download a video.
 
-## Convert a YouTube video or Short
+## Run locally on Windows
 
-1. Copy the YouTube video or Shorts link.
-2. Paste it into the converter and select **MP3** for audio or **MP4** for video.
-3. Select **Download**. Your browser saves the finished file to its usual download location.
+1. Install Python 3.10 or newer, with Python available on PATH.
+2. Double-click `Setup.bat` to install dependencies locally. Internet access is required.
+3. Double-click `Start.bat` and keep its terminal window open while using the page.
 
-## Troubleshooting
-
-- **The converter does not start:** Check that Python is installed and available on PATH, then run `Setup.bat` again.
-- **A download fails:** Check that the video is available. Private, restricted, DRM-protected, or unavailable videos may not work. Run `Setup.bat` to update yt-dlp if YouTube changes its delivery.
-
-Files are prepared in a temporary folder on your computer. Closing the server removes its temporary files; files downloaded by your browser remain in your browser's download location.
-
-## Frequently asked questions
-
-### Can I convert YouTube Shorts to MP3 or MP4?
-
-Yes. Paste a YouTube Shorts link, then choose MP3 for audio or MP4 for video.
-
-### Does the converter run in the browser?
-
-The interface opens in a browser, and the download and conversion run on your Windows computer through the local server started by `Start.bat`.
-
-### Where are my downloaded files?
-
-Your browser saves the finished file to its usual download location. Temporary processing files are removed when the server closes.
+The local page listens only on `127.0.0.1:8765`. Your browser saves finished files to its normal download location. Temporary server files are removed on shutdown.

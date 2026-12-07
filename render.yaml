@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: youtube-converter
+    runtime: docker
+    plan: free
+    branch: pre-release
+    healthCheckPath: /health
