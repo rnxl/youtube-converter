@@ -1,11 +1,48 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090a"><title>YouTube to MP3 &amp; MP4 Converter | Videos and Shorts</title>
 <meta name="description" content="Convert YouTube videos and Shorts to MP3 audio or MP4 video with a locally run Windows app. Paste a link, choose a format, and download.">
+<link rel="canonical" href="https://youtube-converter.rnxl.site/">
+<meta name="author" content="rnxl">
+<meta property="og:site_name" content="YouTube Converter">
+<meta property="og:url" content="https://youtube-converter.rnxl.site/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="YouTube to MP3 &amp; MP4 Converter">
 <meta property="og:description" content="Convert YouTube videos and Shorts to MP3 or MP4 on your computer.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231919'/%3E%3Cpath d='M32 12v27m-10-9 10 10 10-10M17 46v5h30v-5' fill='none' stroke='%23ff9f8c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"YouTube to MP3 & MP4 Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","description":"Convert YouTube videos and Shorts to MP3 audio or MP4 video using a locally run Windows application."}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://youtube-converter.rnxl.site/#website",
+      "url": "https://youtube-converter.rnxl.site/",
+      "name": "YouTube Converter",
+      "alternateName": ["YouTube to MP3 & MP4 Converter", "youtube-converter.rnxl.site"],
+      "inLanguage": "en",
+      "publisher": { "@id": "https://rnxl.site/#rnxl" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://youtube-converter.rnxl.site/#app",
+      "name": "YouTube to MP3 & MP4 Converter",
+      "url": "https://youtube-converter.rnxl.site/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Windows",
+      "description": "Convert YouTube videos and Shorts to MP3 audio or MP4 video using a locally run Windows application.",
+      "sameAs": "https://github.com/rnxl/youtube-converter",
+      "author": { "@id": "https://rnxl.site/#rnxl" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rnxl.site/#rnxl",
+      "name": "rnxl",
+      "url": "https://rnxl.site/",
+      "sameAs": "https://github.com/rnxl"
+    }
+  ]
+}
+</script>
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="YouTube to MP3 &amp; MP4 Converter">
 <meta name="twitter:description" content="Convert YouTube videos and Shorts to MP3 or MP4 on your computer."><link rel="stylesheet" href="/style.css"><meta name="luma-token" content="__TOKEN__"><script src="/app.js" defer></script></head>
@@ -16,6 +53,6 @@
 <form id="form"><label for="url">YouTube link</label><div class="input-wrap"><svg class="icon" viewBox="0 0 640 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z"/></svg><input id="url" type="url" placeholder="Paste a YouTube link" autocomplete="off" required><button type="button" id="paste" class="paste">Paste</button></div>
 <fieldset><legend>Format</legend><div class="format-grid"><label class="format"><input type="radio" name="format" value="mp3" checked><span class="format-inner"><span class="format-icon"><svg class="icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zm2 226.3c37.1 22.4 62 63.1 62 109.7s-24.9 87.3-62 109.7c-7.6 4.6-17.4 2.1-22-5.4s-2.1-17.4 5.4-22C269.4 401.5 288 370.9 288 336s-18.6-65.5-46.5-82.3c-7.6-4.6-10-14.4-5.4-22s14.4-10 22-5.4zm-91.9 30.9c6 2.5 9.9 8.3 9.9 14.8V400c0 6.5-3.9 12.3-9.9 14.8s-12.9 1.1-17.4-3.5L113.4 376H80c-8.8 0-16-7.2-16-16V312c0-8.8 7.2-16 16-16h33.4l35.3-35.3c4.6-4.6 11.5-5.9 17.4-3.5zm51 34.9c6.6-5.9 16.7-5.3 22.6 1.3C249.8 304.6 256 319.6 256 336s-6.2 31.4-16.3 42.7c-5.9 6.6-16 7.1-22.6 1.3s-7.1-16-1.3-22.6c5.1-5.7 8.1-13.1 8.1-21.3s-3.1-15.7-8.1-21.3c-5.9-6.6-5.3-16.7 1.3-22.6z"/></svg></span><span><strong>MP3</strong><small>Audio</small></span><span class="check"></span></span></label><label class="format"><input type="radio" name="format" value="mp4"><span class="format-inner"><span class="format-icon"><svg class="icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM64 288c0-17.7 14.3-32 32-32h96c17.7 0 32 14.3 32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V288zM300.9 397.9L256 368V304l44.9-29.9c2-1.3 4.4-2.1 6.8-2.1c6.8 0 12.3 5.5 12.3 12.3V387.7c0 6.8-5.5 12.3-12.3 12.3c-2.4 0-4.8-.7-6.8-2.1z"/></svg></span><span><strong>MP4</strong><small>Video</small></span><span class="check"></span></span></label></div></fieldset>
 <button class="convert" id="submit" type="submit"><span>Download</span><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg></button><div id="status" class="status" aria-live="polite"></div><a id="download" class="download" hidden>Download again</a></form>
-<div class="card-bottom"><span><span class="tiny-dot"></span> Runs on your computer</span><span>Videos and Shorts</span></div></section>
+<div class="card-bottom"><span><span class="tiny-dot"></span> Runs on your computer</span><a href="https://github.com/rnxl/youtube-converter#installation" target="_blank" rel="noopener" style="color:inherit;text-underline-offset:3px">Setup &amp; source</a></div></section>
 </main>
 </div></body></html>
