@@ -94,7 +94,11 @@ class Handler(BaseHTTPRequestHandler):
                 with file.open('rb') as f: shutil.copyfileobj(f, self.wfile)
             except (BrokenPipeError, ConnectionResetError): pass
             return
-        return self.send_data(404, {'error':'Not found'})
+        if path.startswith('/api/'):
+            return self.send_data(404, {'error':'Not found'})
+        page = '''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0b0c;color:#f5f5f5;font:16px system-ui,sans-serif}main{padding:32px}h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 12px}p{color:#adadaf}a{color:#ff9f8c}a:focus-visible{outline:2px solid #ff9f8c;outline-offset:4px}</style></head><body><main><h1>Page not found</h1><p>This page doesn't exist.</p><a href="/">Back to converter</a></main></body></html>'''
+        return self.send_data(404, page.encode('utf-8'), 'text/html; charset=utf-8')
     def do_POST(self):
         if not self.local() or self.headers.get('Origin') != f'http://{BIND}:{PORT}' or self.headers.get('X-Luma-Token') != TOKEN:
             return self.send_data(403, {'error':'Forbidden'})

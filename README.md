@@ -33,3 +33,17 @@ The app connects directly to YouTube using yt-dlp and converts files locally wit
 - **A download fails:** Check that the video is available. Private, restricted, DRM-protected, or unavailable videos may not work. Run `Setup.bat` to update yt-dlp if YouTube changes its delivery.
 
 Files are prepared in a temporary folder on your computer. Closing the server removes its temporary files; files downloaded by your browser remain in your browser's download location.
+
+## Frequently asked questions
+
+### Can I convert YouTube Shorts to MP3 or MP4?
+
+Yes. Paste a YouTube Shorts link, then choose MP3 for audio or MP4 for video.
+
+### Does the converter run in the browser?
+
+The interface opens in a browser, and the download and conversion run on your Windows computer through the local server started by `Start.bat`.
+
+### Where are my downloaded files?
+
+Your browser saves the finished file to its usual download location. Temporary processing files are removed when the server closes.
